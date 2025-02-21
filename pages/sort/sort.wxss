@@ -1,0 +1,313 @@
+page {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.all {
+  padding: 20rpx;
+  height: 93.5%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end; 
+}
+.box1 {
+  width: 57%;
+  height: 25rpx;
+  margin: 26rpx 0 0 40rpx;
+  background-color: rgb(228, 228, 228);
+  padding: 20rpx;
+  border-radius: 30rpx;
+  display: flex;
+  align-items: center;
+}
+.icon {
+  display: flex;
+  align-items: center;
+  margin-right: 5rpx;
+  margin-left: 30rpx;
+}
+.text {
+  display: flex;
+  align-items: center;
+  margin-right: 60rpx;
+  font-size: 23rpx;
+  color: rgb(126, 123, 123);
+}
+.box2 {
+  height: 80rpx;
+  margin-top: 25rpx;
+  background-color: #fff;
+  padding: 20rpx;
+  border-radius: 10rpx;
+  box-shadow: 0 2rpx 10rpx rgb(197, 203, 209);
+  display: flex;
+  align-items: center;
+}
+.main {
+  flex: 1;
+  height: 69%;
+  display: flex;
+  margin: 20rpx 0;
+  box-shadow: 0 2rpx 10rpx rgb(197, 203, 209);
+  background-color: #fff;
+  border-radius: 10rpx;
+  padding: 10rpx;
+  overflow: hidden;
+}
+.box3 {
+  width: auto;
+  border-right: 2rpx solid #eee;
+}
+.category-box {
+  width: 165rpx;
+  background-color: #eee;
+}
+.category-item {
+  padding: 15rpx;
+  text-align: center;
+  border-bottom: 2rpx solid #fff;
+}
+.category-active {
+  color: #824cff;
+  background-color: white;
+}
+.box4 {
+  padding: 0 0 40rpx 0;
+  max-height: 100%; 
+  overflow-y: scroll; 
+}
+.category-name {
+  background-color: #824cff;
+  color: #eee;
+  padding: 20rpx 0 18rpx 15rpx;
+  font-size: 28rpx;
+}
+::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  color: transparent;
+}
+.box4-m {
+  margin-bottom: 50rpx;
+  margin-top: 20rpx;
+}
+.goods-box {
+  padding: 0 0 0 30rpx;
+  display: flex;
+  margin-bottom: 20rpx;
+  grid-gap: 20rpx;
+}
+.goodsImg {
+  width: 200rpx;
+  height: 200rpx;
+}
+.goodsImg image {
+  width: 200rpx;
+  height: 200rpx;
+  border-radius: 13rpx;
+  display: block;
+}
+/* 在display中，inline-block可以让内容紧凑排列，而block可以让这个项的宽度随内容自适应但目前并未发现具体作用，现仅理解为配合inline-block使用，为需要的字段进行换行操作 */
+.goodsText {
+  flex-direction: column;
+  justify-content: space-between;
+}
+.name {
+  font-size: 35rpx;
+  font-weight: bold;
+}
+.descr {
+  margin-left: 7rpx;
+  font-size: 24rpx;
+  word-wrap: break-word;
+}
+.sale {
+  border: 2rpx solid orangered;
+  color: orangered;
+  padding: 0 2rpx;
+  font-size: 22rpx;
+  border-radius: 5rpx;
+  font-weight: bold;
+}
+.outed {
+  font-size: 24rpx;
+  margin-left: 10rpx;
+}
+.price {
+  font-size: 24rpx;
+  text-decoration: line-through;
+}
+.discount {
+  margin-left: 10rpx;
+  color: orangered;
+}
+.pick {
+  background-color: #824cff;
+  padding: 0 4rpx;
+  color: #fff;
+  font-size: 24rpx;
+  border-radius: 5rpx;
+}
+.box5 {
+  height: 100rpx;
+  background-color: #fff;
+  box-shadow: 0 2rpx 10rpx rgb(197, 203, 209);
+  border-radius: 5rpx;
+  display: flex;
+  align-items: center;
+}
+.cart {
+  width: 75%;
+  height: 100%;
+  display: flex;
+  font-size: 28rpx;
+}
+.cart-m {
+  display: flex;
+  justify-content: center;
+}
+.cart-m-image{
+  width: 72rpx;
+  height: 72rpx;
+  margin: 14rpx 25rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50rpx;
+  box-shadow: 0 2rpx 10rpx rgb(197, 203, 209);
+  position: relative;
+}
+.cart-m-image image {
+  height: 50rpx;
+  width: 50rpx;
+}
+.cart-m-imageIcon {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  width: 32rpx;
+  height: 32rpx;
+  border-radius:50rpx;
+  font-size: 20rpx;
+  background-color: red;
+  color: #eee;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.cart-m-text {
+  display: flex;
+  align-items: center;
+  font-size: 50rpx;
+  border-left: 4rpx solid #eee;
+}
+.cart-m-text text{
+  margin-left: 20rpx;
+}
+.pay {
+  width: 20%;
+  height: 70%;
+  margin-right: 25rpx;
+  border-radius: 50rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #824cff;
+  color: white;
+}
+.shopCart {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 120rpx;
+  right: 0rpx;
+  font-size: 28rpx;
+}
+.shopCart-warp {
+  position: absolute;
+  width: 100%;
+  max-height: 70%;
+  bottom: 0;
+  border-bottom: 2rpx solid #eee;
+  background-color: #fff;
+  overflow: scroll;
+}
+.shopCart-m {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background-color: #000;
+  opacity: 0.5;
+}
+.shopCart-head {
+  width: 100%;
+  background-color: #f0f0f0;
+  color: #878787;
+  line-height: 100rpx;
+  font-size: 26rpx;
+  overflow: hidden;
+}
+
+.shopCart-head-title {
+  float: left;
+  margin-left: 40rpx;
+}
+.shopCart-head-clean {
+  float: right;
+  margin-right: 20rpx;
+}
+.shopCart-list {
+  margin-top: 10rpx;
+}
+.shopCart-item {
+  display: flex;
+  padding: 20rpx 20rpx;
+  line-height: 40rpx;
+}
+.shopCart-item-img {
+  width: 105rpx;
+  height: 105rpx;
+}
+.shopCart-item-img image{
+  width: 105rpx;
+  height: 105rpx;
+}
+.shopCart-item-box {
+  margin-left: 30rpx;
+}
+.shopCart-item-price {
+  margin-top: 20rpx;
+  color: #824cff;
+}
+.shopCart-item:not(:last-child) {
+  border-bottom: 1rpx solid #eee;
+}
+.shopCart-item-number {
+  width: 120rpx;
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+  margin-right: 30rpx;
+}
+.shopcart-icon-dec {
+  width: 30rpx;
+  height: 30rpx;
+  display: flex;
+  margin-right: auto;
+}
+.shopcart-icon-dec image{
+  width: 30rpx;
+  height: 30rpx;
+}
+.shopcart-icon-add {
+  width: 30rpx;
+  height: 30rpx;
+  display: flex;
+  margin-left: auto;
+}
+.shopcart-icon-add image{
+  width: 30rpx;
+  height: 30rpx;
+}

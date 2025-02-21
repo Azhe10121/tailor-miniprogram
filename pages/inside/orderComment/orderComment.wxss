@@ -1,0 +1,23 @@
+.all {
+  padding: 20px;
+}
+.box {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 50rpx;
+}
+.boxItem {
+  background-color: #fff;
+  border-radius: 10rpx;
+  padding: 20rpx 30rpx;
+  height: 200rpx;
+  box-shadow: 0 10rpx 15rpx rgb(235, 235, 235);
+}
+.button{
+  background-color: #824cff;
+  color: #fff;
+  height: 70rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

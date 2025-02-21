@@ -1,0 +1,59 @@
+{
+  "cloud": true,
+  "pages": [
+    "pages/index/index",
+    "pages/user/user",
+    "pages/friends/friends",
+    "pages/sort/sort",
+    "pages/inside/chack/chack",
+    "pages/inside/address/address",
+    "pages/inside/addAddress/addAddress",
+    "pages/inside/orderComment/orderComment",
+    "pages/inside/orders/orders",
+    "pages/inside/orderIns/orderIns",
+    "pages/login/login",
+    "pages/register/register",
+    "pages/myself/myself"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#824cff",
+    "navigationBarTitleText": "weixin",
+    "navigationBarTextStyle": "white"
+  },
+  "tabBar": {
+    "color": "#ccc",
+    "selectedColor": "#824cff",
+    "borderStyle": "black",
+    "backgroundColor": "#fff",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "iconPath": "images/invite.png",
+        "selectedIconPath": "images/invite.png",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/sort/sort",
+        "iconPath": "images/marry.png",
+        "selectedIconPath": "images/marry.png",
+        "text": "选购"
+      },
+      {
+        "pagePath": "pages/friends/friends",
+        "iconPath": "images/video.png",
+        "selectedIconPath": "images/video.png",
+        "text": "花园"
+      },
+      {
+        "pagePath": "pages/user/user",
+        "iconPath": "images/guest.png",
+        "selectedIconPath": "images/guest.png",
+        "text": "我的"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

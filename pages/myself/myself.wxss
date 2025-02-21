@@ -1,0 +1,76 @@
+.all {
+  padding: 20rpx 0;
+  background-color: #fff;
+}
+.img {
+  height: 200rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.text {
+  display: flex;
+  justify-content: center;
+  padding-bottom: 50rpx;
+  font-size: 28rpx;
+  color: rgb(78, 78, 78);
+}
+.img button{
+  width: 300rpx;
+  height: 150rpx;
+  border-radius: 20rpx;
+  background-color: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.img button image {
+  width: 150rpx;
+  height: 150rpx;
+  border-radius: 20rpx;
+}
+.show {
+  padding: 20rpx 0 20rpx 30rpx;
+  border-bottom: 2rpx solid #eee;
+  border-top: 2rpx solid #eee;
+  display: flex;
+}
+.show view {
+  margin-left: 60rpx;
+}
+.input {
+  margin-bottom: 30rpx;
+}
+.inputItem {
+  display: flex;
+  padding: 20rpx 0 20rpx 30rpx;
+  border-bottom: 2rpx solid #eee;
+}
+.inputItem input{
+  width: 75%;
+  margin-left: 60rpx;
+}
+.inputItem view{
+  width: 75%;
+  margin-left: 60rpx;
+}
+.password {
+  margin-left: 30rpx;
+  display: flex;
+}
+.password input{
+  width: 75%;
+  margin-left: 60rpx;
+}
+
+.chack { 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 70rpx;
+  border-radius: 10rpx;
+  margin: 150rpx auto 20rpx; 
+  background-color: #824cff;
+  color: #eee;
+  width: 95%; 
+}

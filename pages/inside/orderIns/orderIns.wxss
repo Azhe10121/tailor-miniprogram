@@ -1,0 +1,55 @@
+.title {
+  background-color: #fff;
+  padding: 20rpx;
+  border-radius: 10rpx;
+  display: flex;
+}
+.status {
+  color: #824cff;
+  padding-right: 15rpx;
+  border-right: 4rpx solid rgb(182, 182, 182);
+}
+.address {
+  margin-left: 10rpx;
+}
+.main {
+  margin-top: 25rpx;
+  background-color: #fff;
+  padding: 0 20rpx 30rpx 20rpx;
+  display: flex;
+  align-items: center;
+}
+.list {
+  width: 100%;
+}
+.listBox {
+  display: flex;
+  margin: 30rpx 0;
+}
+.listBox-img {
+  width: 150rpx;
+  height: 150rpx;
+  border-radius: 20rpx;
+  margin: 0 20rpx 0 0;
+}
+.listBox-img image{
+  width: 150rpx;
+  height: 150rpx;
+  border-radius: 20rpx;
+}
+.listBox-item-num {
+  margin: 10rpx 0 0 6rpx;
+  color: rgb(114, 114, 114);
+}
+.listBox-price {
+  margin-left: auto;
+  margin-right: 25rpx;
+}
+.listBox-time {
+  margin-top: 30rpx;
+  width: 100%;
+  display: flex;
+}
+.listBox-time view{
+  margin-left: auto;
+}

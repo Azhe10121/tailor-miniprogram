@@ -1,0 +1,60 @@
+.all {
+  padding: 20rpx 20rpx 40rpx 20rpx;
+  margin-bottom: 20rpx;
+  background-color: #fff;
+  box-shadow: 0 2rpx 1rpx rgb(197, 203, 209);
+}
+.main {
+  display: flex;
+}
+.goodsImg > image{
+  width: 150rpx;
+  height: 150rpx;
+  border-radius: 20rpx;
+}
+.goodsItem-name {
+  margin-top: 10rpx;
+  margin-left: 30rpx;
+}
+.goodsItem-num {
+  margin-top: 30rpx;
+  margin-left: 50rpx;
+  color: rgb(114, 114, 114);
+}
+.goodsPrice {
+  margin-left: auto;
+}
+.pay {
+  display: flex;
+  justify-content: flex-end; 
+}
+.button {
+  margin-top: 30rpx;
+  display: flex;
+}
+.status {
+  color: #824cff;
+  font-weight: bold;
+}
+.button-m {
+  margin-left: auto;
+  display: flex;
+}
+.del {
+  padding: 10rpx;
+  border-radius: 10rpx;
+  margin-right: 30rpx;
+  background-color: #eee;
+}
+.add {
+  padding: 10rpx;
+  border-radius: 10rpx;
+  background-color: #eee;
+}
+.end {
+  margin-top: 50rpx;
+  height: 150rpx;
+  display: flex;
+  justify-content: center;
+  color: rgb(185, 185, 185);
+}

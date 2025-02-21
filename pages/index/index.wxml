@@ -1,0 +1,23 @@
+<view class="all">
+  <view class="swiper">
+    <swiper indicator-dots autoplay="true" interval="3000" circular="true" class="swiper-image">
+      <swiper-item>
+        <image src="cloud://flower-4g999wxscf809c3b.666c-flower-4g999wxscf809c3b-1340284698/images/timg2.jpg" class="swiper-image-ins" bindtap="" />
+      </swiper-item>
+      <swiper-item>
+        <image src="cloud://flower-4g999wxscf809c3b.666c-flower-4g999wxscf809c3b-1340284698/images/timg3.jpg" class="swiper-image-ins" bindtap="" />
+      </swiper-item>
+      <swiper-item>
+        <image src="cloud://flower-4g999wxscf809c3b.666c-flower-4g999wxscf809c3b-1340284698/images/timg4.jpg" class="swiper-image-ins" bindtap="" />
+      </swiper-item>
+    </swiper>
+  </view>
+  <view class="content">
+    <view class="content-ins" bindtap="goSort" style="border-right: 4rpx solid #eee;">
+      <view>到店自提</view>
+    </view>
+    <view class="content-ins" bindtap="goSortOther">
+      <view>下单外送</view>
+    </view>
+  </view>
+</view>
