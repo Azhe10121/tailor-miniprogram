@@ -10,5 +10,16 @@ $RECYCLE.BIN/
 .TemporaryItems
 .Trashes
 
-# Node.js
+# Node.js / 云函数依赖
 node_modules/
+cloud/**/node_modules/
+
+# IDE 与临时目录
+.idea/
+.vscode/
+**/.tcb_tmp/
+**/*.log
+dist/
+
+# 本地私有配置
+project.private.config.json

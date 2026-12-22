@@ -1,0 +1,53 @@
+<view class="container">
+  <!-- 页面标题 -->
+  <view class="page-header">
+    <text class="page-title">我的订单</text>
+  </view>
+
+  <!-- 订单列表（滚动容器） -->
+  <scroll-view class="order-list" scroll-y>
+    <!-- 订单卡片 -->
+    <view class="order-card" wx:for="{{orderList}}" wx:key="key" bindtap="goToOrderDetail" data-order="{{item}}">
+      <!-- 订单头部：订单号 + 订单状态 -->
+      <view class="order-header">
+        <view class="order-id-group">
+          <text class="order-short-id">订单号：{{item.shortOrderId || '暂无'}}</text>
+          <text class="order-long-id">{{item.longOrderId || '暂无'}}</text>
+        </view>
+        <view class="order-status {{item.statusClass}}">{{item.status || '未知状态'}}</view>
+      </view>
+
+      <!-- 订单主体信息 -->
+      <view class="order-body">
+        <view class="order-info-item">
+          <text class="info-label" wx:if="{{item.pickType === '上门取件'}}">预计取件时间：</text>
+          <text class="info-label" wx:else>预约时间：</text>
+          <text class="info-value">{{item.time || '暂无'}}</text>
+        </view>
+        <view class="order-info-item">
+          <text class="info-label">取件方式：</text>
+          <text class="info-value {{item.pickTypeClass}}">{{item.pickType || '暂无'}}</text>
+        </view>
+        <view class="order-info-item">
+          <text class="info-label">服务类型：</text>
+          <text class="info-value">{{item.serviceType || '暂无'}}</text>
+        </view>
+        <view class="order-info-item">
+          <text class="info-label">订单金额：</text>
+          <text class="info-value price">¥{{item.amount || 0}}</text>
+        </view>
+      </view>
+
+      <!-- 订单底部：操作提示 -->
+      <view class="order-footer" bindtap="goToDetailByFooter" data-longorderid="{{item.longOrderId}}" catchtap="stopPropagation">
+        <text class="detail-tip">点击查看订单详情 ></text>
+      </view>
+    </view>
+
+    <!-- 空订单提示 -->
+    <view class="empty-order" wx:if="{{orderList.length === 0}}">
+      <text class="empty-text">暂无订单记录</text>
+      <button class="create-order-btn" bindtap="goToCreateOrder">去下单</button>
+    </view>
+  </scroll-view>
+</view>

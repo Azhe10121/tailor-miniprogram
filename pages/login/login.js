@@ -2,166 +2,66 @@ const app = getApp();
 const fetch = app.fetch;
 
 Page({
-  data: {
-    form: {
-      username: '',
-      password: '',
-      ordersLength: 0,        // 订单数量
-    },
-    redirectUrl: '',           // 用于存储登录成功后要跳转的页面
-    currentPageIndex: 0        // 用于存储订单中心页面在页面栈中的索引
-  },
-  // 输入框内容变化时的处理
-  onUsernameInput(event) {
-    this.setData({
-      'form.username': event.detail.value
-    });
-  },
+  data: { loading: false },
 
-  onPasswordInput(event) {
-    this.setData({
-      'form.password': event.detail.value
-    });
-  },
-
-  // 用户名失去焦点时校验
-  onUsernameBlur() {
-    const { username } = this.data.form;
-    // 账号必填验证
-    if (!username) {
-      wx.showToast({
-        title: '用户名不能为空',
-        icon: 'none'
-      });
-      return; // 终止后续操作
-    }
-    // 长度校验
-    if (username.length < 3 || username.length > 15) {
-      wx.showToast({
-        title: '用户名长度必须在3到15个字符之间',
-        icon: 'none'
-      });
+  handleGetPhoneNumber(e) {
+    if (e.detail.errMsg === 'getPhoneNumber:fail user deny') {
+      wx.showToast({ title: '您拒绝了手机号授权，无法使用小程序', icon: 'none', duration: 2000 });
+      setTimeout(() => { wx.exitMiniProgram(); }, 2000);
       return;
     }
-  },
-
-  // 密码失去焦点时校验
-  onPasswordBlur() {
-    const { password } = this.data.form;
-
-    // 密码必填校验
-    if (!password) {
-      wx.showToast({
-        title: '密码不能为空',
-        icon: 'none'
-      });
-      return; // 终止后续操作
+    if (e.detail.errMsg !== 'getPhoneNumber:ok' || !e.detail.code) {
+      wx.showToast({ title: '授权失败', icon: 'error' });
+      return;
     }
-  },
-
-  // 登录函数
-  login() {
-    const { username, password } = this.data.form;
-    // 检查是否存在验证错误
-    if (!username || username.length < 3 || username.length > 15) {
-      return; // 如果用户名无效，不进行登录
-    }
-    if (!password) {
-      return; // 如果密码无效，不进行登录
-    }
-
-    const token = wx.getStorageSync('token') || '';
-    if (token) {
-      console.log('请求其他数据');
-      this.requestOtherData(token);
-    } else {
-      this.headerLogin();
-    }
-  },
-
-  // 微信登录并调用后端接口
-  headerLogin() {
-    wx.login({
-      success: res => {
-        const code = res.code; // 获取用户登录凭证
-        console.log('wx.login success:', res);
-
-        // 发起请求到后端登录接口
-        this.requestLogin(code);
-      },
-      fail: err => {
-        console.error('wx.login失败:', err);
-        wx.showToast({
-          title: '微信登录失败',
-          icon: 'none'
-        });
-      }
-    });
-  },
-
-  // 发起登录请求
-  requestLogin(code) {
-    wx.request({
-      url: 'https://localhost:9090/login', // 后端登录接口地址
-      method: 'POST',
-      header: {
-        'Content-Type': 'application/json' // 设置请求的 header
-      },
-      data: {
-        username: this.data.form.username,
-        password: this.data.form.password,
-        role: "USER" // 添加角色信息
-      },
-      success: (res) => {
-        if (res.statusCode === 200 && res.data.code === '200') {
-          console.log('登录成功', res.data.data);
-          // 存储后端返回的数据 
-          wx.setStorageSync('userData', res.data.data);
-          const userId = res.data.data.id; // 获取用户 ID
-          // 订单基础信息获取
-          fetch('/orders/selectAll', { userId }, 'GET').then(response => {
-            if (response.code === "200" && response.data) {
-              this.setData({
-                ordersLength: response.data.length || 0,
-              });
-              wx.setStorageSync('ordersLength', this.data.ordersLength)
-            }
-          });
-          // 登录成功后返回订单中心页面
-          const currentPageIndex = parseInt(this.data.currentPageIndex);
-          const pages = getCurrentPages();
-          const delta = pages.length - currentPageIndex - 1;
-          wx.navigateBack({
-            delta: delta
-          });
-        } else {
-          console.error('登录失败', res.data.msg || res);
-          wx.showToast({
-            title: (res.data.msg || '未知错误'),
-            icon: 'none'
-          });
-        }
-      },
-      fail: (err) => {
-        console.error('请求失败', err);
-        wx.showToast({
-          title: '请求失败，请重试',
-          icon: 'none'
-        });
-      }
-    });
+    this.setData({ loading: true });
+    app.fetch('/user/decryptPhone', { code: e.detail.code }, 'POST').then(res => {
+      if (res.code === "200" && res.data && res.data.phone && res.data.token && res.data.userId) {
+        wx.setStorageSync('userPhone', res.data.phone);
+        wx.setStorageSync('userToken', res.data.token);
+        wx.setStorageSync('userId', res.data.userId);
+        app.globalData.userInfo = { userId: res.data.userId, phone: res.data.phone };
+        wx.showToast({ title: '登录成功', icon: 'success' });
+        setTimeout(() => {
+          // 修正：使用正确的tabBar路径
+          wx.switchTab({ url: '/pages/index/index' });
+        }, 1500);
+      } else throw new Error(res.msg || '登录失败，未获取到用户ID');
+    }).catch(err => {
+      wx.showToast({ title: err.message || '授权失败，请重试', icon: 'error' });
+    }).finally(() => { this.setData({ loading: false }); });
   },
 
   onLoad(options) {
-    if (options.redirectUrl) {
-      this.setData({
-        redirectUrl: options.redirectUrl
+    const userPhone = wx.getStorageSync('userPhone');
+    const userToken = wx.getStorageSync('userToken');
+    const userId = wx.getStorageSync('userId');
+    if (userPhone && userToken && userId) {
+      // 修正：使用正确的tabBar路径
+      wx.switchTab({ url: '/pages/index/index' });
+    } else if (userPhone && userToken) {
+      app.fetch('/user/verifyToken', { token: userToken }, 'POST').then(res => {
+        if (res.code === "200" && res.data) {
+          app.fetch(`/user/selectByPhone/${userPhone}`, {}, 'GET').then(userRes => {
+            if (userRes.code === "200" && userRes.data) {
+              wx.setStorageSync('userId', userRes.data.userId);
+              app.globalData.userInfo = { userId: userRes.data.userId, phone: userPhone };
+              // 修正：使用正确的tabBar路径
+              wx.switchTab({ url: '/pages/index/index' });
+            } else {
+              wx.removeStorageSync('userPhone');
+              wx.removeStorageSync('userToken');
+              wx.removeStorageSync('userId');
+            }
+          });
+        } else {
+          wx.removeStorageSync('userPhone');
+          wx.removeStorageSync('userToken');
+          wx.removeStorageSync('userId');
+        }
       });
     }
-    if (options.currentPageIndex) {
-      this.setData({
-        currentPageIndex: options.currentPageIndex
-      });
-    }
-  }
+  },
+
+  onShow() { this.setData({ loading: false }); }
 });

@@ -1,9 +1,0 @@
-<view class="all">
-    <!-- 新增一个view用于包裹整体的备注相关区域，方便做显示隐藏控制 -->
-    <view wx:if="{{showRemarkArea}}" class="remarkBox">
-        <view class="box">
-            <textarea class="boxItem" placeholder="自提订单需到店取货，不支持配送" value="{{textareaText}}" bindinput="onTextareaInput"></textarea>
-        </view>
-        <view class="button" bindtap="saveToStorage">完成</view>
-    </view>
-</view>

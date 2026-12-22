@@ -26,10 +26,9 @@
   "cloudfunctionTemplateRoot": "cloudfunctionTemplate/",
   "ignoreUploadUnusedFiles": false,
   "ignoreDevUnusedFiles": false,
-  "libVersion": "3.3.4",
   "packOptions": {
     "ignore": [],
     "include": []
   },
-  "appid": "wxf98ad3f51838d541"
+  "appid": "wxb8e2c5c545e24dcd"
 }

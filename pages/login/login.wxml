@@ -1,21 +1,17 @@
-<view>
-  <view class="input">
-    <form>
-      <view class="form-text">欢迎登录</view>
-      <view class="form-item1">
-        <icon class="form-item-icon" type="info_circle" size="14"></icon>
-        <input class="form-item-input" placeholder="请输入账号" bindinput="onUsernameInput" bindblur="onUsernameBlur" />
-      </view>
-      <view class="form-item1">
-        <icon class="form-item-icon" type="info_circle" size="14"></icon>
-        <input class="form-item-input" placeholder="请输入密码" type="password" bindinput="onPasswordInput" bindblur="onPasswordBlur" />
-      </view>
-      <view class="form-item2">
-        <button bindtap="login">登 录</button>
-      </view>
-      <view class="form-item3">还没有账号？去
-        <navigator class="form-item3-nav" url="/pages/register/register">注册</navigator>
-      </view>
-    </form>
+<view class="login-container">
+  <!-- 登录卡片 -->
+  <view class="login-card">
+    <view class="login-title">手机号快捷登录</view>
+    <view class="login-desc">授权手机号即可快速登录，享受完整服务</view>
+    
+    <!-- 微信授权按钮（核心） -->
+    <button 
+      class="auth-btn" 
+      open-type="getPhoneNumber" 
+      bindgetphonenumber="handleGetPhoneNumber"
+      disabled="{{loading}}"
+    >
+      {{loading ? '授权中...' : '手机号快捷登录'}}
+    </button>
   </view>
 </view>

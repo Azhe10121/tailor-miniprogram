@@ -1,23 +1,124 @@
 <view class="all">
-  <view class="swiper">
-    <swiper indicator-dots autoplay="true" interval="3000" circular="true" class="swiper-image">
-      <swiper-item>
-        <image src="cloud://flower-4g999wxscf809c3b.666c-flower-4g999wxscf809c3b-1340284698/images/timg2.jpg" class="swiper-image-ins" bindtap="" />
-      </swiper-item>
-      <swiper-item>
-        <image src="cloud://flower-4g999wxscf809c3b.666c-flower-4g999wxscf809c3b-1340284698/images/timg3.jpg" class="swiper-image-ins" bindtap="" />
-      </swiper-item>
-      <swiper-item>
-        <image src="cloud://flower-4g999wxscf809c3b.666c-flower-4g999wxscf809c3b-1340284698/images/timg4.jpg" class="swiper-image-ins" bindtap="" />
-      </swiper-item>
-    </swiper>
-  </view>
-  <view class="content">
-    <view class="content-ins" bindtap="goSort" style="border-right: 4rpx solid #eee;">
-      <view>到店自提</view>
+  <!-- 主内容区域 -->
+  <scroll-view class="main-content" scroll-y>
+    <view class="content-wrapper">
+      <!-- 公告栏 -->
+      <view class="notice-bar">
+        <text class="notice-icon">⚠️</text>
+        <marquee scrollamount="5" direction="left" class="notice-text">
+          温馨提示：本店支持衣物修改、尺寸调整、破洞修补等服务，立等可取，满50元免配送费！
+        </marquee>
+      </view>
+
+      <!-- 衣物类型选择 -->
+      <view class="section">
+        <view class="section-title">选择修改类型</view>
+        <view class="type-selector">
+          <view class="type-item {{selectedType === 'clothes' ? 'active' : ''}}" bindtap="selectType" data-type="clothes">
+            <image src="/images/clothes.png" class="type-icon" mode="widthFix" lazy-load="true" fallback-src="/images/default.png"></image>
+            <text>衣服</text>
+          </view>
+          <view class="type-item {{selectedType === 'pants' ? 'active' : ''}}" bindtap="selectType" data-type="pants">
+            <image src="/images/pants.png" class="type-icon" mode="widthFix" lazy-load="true" fallback-src="/images/default.png"></image>
+            <text>裤子</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 修改内容选择 - 添加加载状态 -->
+      <view class="section" wx:if="{{selectedType}}">
+        <view class="section-title">{{selectedType === 'clothes' ? '衣服' : '裤子'}}修改项目</view>
+        
+        <!-- 加载中提示 -->
+        <view class="empty-content" wx:if="{{loading}}">
+          <text>加载中...</text>
+        </view>
+        
+        <!-- 服务项目列表 -->
+        <view class="service-list" wx:else>
+          <view class="service-item" wx:for="{{serviceList[selectedType]}}" wx:key="id" data-item="{{item}}" bindtap="addToCart">
+            <view class="service-name">{{item.name}}</view>
+            <view class="service-price">¥{{item.price}}</view>
+            <button class="add-btn" size="mini" hover-class="none">加入购物车</button>
+          </view>
+          
+          <!-- 空数据提示 -->
+          <view class="empty-content" wx:if="{{serviceList[selectedType].length === 0}}">
+            <text>暂无服务项目</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 空内容提示 -->
+      <view class="empty-content" wx:if="{{!selectedType}}">
+        <text>请先选择修改类型（衣服/裤子）</text>
+      </view>
     </view>
-    <view class="content-ins" bindtap="goSortOther">
-      <view>下单外送</view>
+  </scroll-view>
+
+  <!-- 购物车弹窗 -->
+  <view class="shopCart" wx:if="{{ showCart }}">
+    <!-- 遮罩层 -->
+    <view class="shopCart-m" bindtap="hideCart"></view>
+    <!-- 购物车内容 -->
+    <view class="shopCart-warp">
+      <!-- 购物车头部 -->
+      <view class="shopCart-head">
+        <view class="shopCart-head-title">我的购物车</view>
+        <view class="shopCart-head-clean" bindtap="deleteCart">清空购物车</view>
+      </view>
+      
+      <!-- 购物车列表 -->
+      <view class="shopCart-list" wx:if="{{cartList.length > 0}}">
+        <view class="shopCart-item" wx:for="{{cartList}}" wx:key="id">
+          <view class="shopCart-item-box">
+            <view class="shopCart-item-name">{{item.name}}</view>
+            <view class="shopCart-item-price">¥{{item.price}}</view>
+          </view>
+          <view class="shopCart-item-number">
+            <view class="shopcart-icon-dec" bindtap="minusNum" data-id="{{item.id}}">-</view>
+            <view>{{item.count || 1}}</view>
+            <view class="shopcart-icon-add" bindtap="addNum" data-id="{{item.id}}">+</view>
+          </view>
+        </view>
+      </view>
+      
+      <!-- 空购物车提示 -->
+      <view class="empty-content" wx:else>
+        <text>购物车空空如也~</text>
+      </view>
+      
+      <!-- 总计 -->
+      <view class="shopCart-total" wx:if="{{cartList.length > 0}}">
+        总计：¥{{totalPrice}}
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部购物车栏 - 修复：将bindtap从父级移到购物车图标区域，避免点击结算时触发 -->
+  <view class="box5">
+    <!-- 购物车图标区域 - 点击显示购物车 -->
+    <view class="cart" bindtap="showCart">
+      <view class="cart-m">
+        <view class="cart-m-image">
+          <image 
+            src="/images/cart.png" 
+            mode="widthFix" 
+            lazy-load="true" 
+            fallback-src="/images/default-cart.png"
+            binderror="handleImageError"
+          ></image>
+          <view class="cart-m-imageIcon" wx:if="{{cartNumber > 0}}">{{cartNumber}}</view>
+        </view>
+        <view class="cart-m-text">
+          <text>总计：</text>
+          <view>¥{{totalPrice || 0}}</view>
+        </view>
+      </view>
+    </view>
+    <!-- 结算按钮 - 独立区域，不会触发显示购物车 -->
+    <view class="pay" bindtap="goCheckout">
+      去结算
     </view>
   </view>
 </view>

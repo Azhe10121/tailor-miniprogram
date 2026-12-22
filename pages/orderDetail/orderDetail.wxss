@@ -1,0 +1,243 @@
+/* 页面容器 */
+.container {
+  padding: 20rpx;
+  background-color: #f5f5f5;
+  min-height: 100vh;
+}
+
+/* 返回按钮 */
+.back-btn {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+  font-size: 28rpx;
+  color: #333333;
+}
+
+.back-icon {
+  font-size: 32rpx;
+  margin-right: 10rpx;
+}
+
+/* 空数据提示 */
+.empty-tip {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 400rpx;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #999999;
+}
+
+/* 详情卡片 */
+.detail-card {
+  background-color: #ffffff;
+  border-radius: 12rpx;
+  padding: 30rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
+}
+
+/* 详情头部 */
+.detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 2rpx solid #f5f5f5;
+}
+
+.detail-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333333;
+}
+
+/* 订单状态样式 */
+.order-status {
+  padding: 10rpx 15rpx;
+  border-radius: 15rpx;
+  font-size: 26rpx;
+}
+
+/* 待处理 */
+.status-pending {
+  background-color: #fff8e1;
+  color: #ff9800;
+}
+
+/* 处理中 */
+.status-processing {
+  background-color: #e3f2fd;
+  color: #2196f3;
+}
+
+/* 已完成 */
+.status-completed {
+  background-color: #e8f5e9;
+  color: #4caf50;
+}
+
+/* 已取消 */
+.status-cancelled {
+  background-color: #ffebee;
+  color: #f44336;
+}
+
+/* 已支付 */
+.status-paid {
+  background-color: #e6f7f0;
+  color: #13c2c2;
+}
+
+/* 支付失败 */
+.status-failed {
+  background-color: #fff2f0;
+  color: #ff4d4f;
+}
+
+/* 详情区块 */
+.detail-section {
+  margin-bottom: 30rpx;
+}
+
+.section-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333333;
+  margin-bottom: 20rpx;
+  padding-bottom: 10rpx;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+/* 信息项 */
+.info-item {
+  display: flex;
+  margin-bottom: 20rpx;
+  font-size: 26rpx;
+}
+
+.label {
+  color: #666666;
+  width: 160rpx;
+  display: inline-block;
+}
+
+.value {
+  color: #333333;
+  flex: 1;
+}
+
+/* 地址文本样式 */
+.address-text {
+  line-height: 40rpx;
+  word-break: break-all;
+}
+
+/* 价格样式 */
+.price {
+  color: #ff6700;
+  font-weight: bold;
+}
+
+/* 取件方式样式 */
+.pick-type-home {
+  color: #824cff;
+  font-weight: 500;
+}
+
+.pick-type-store {
+  color: #ff6700;
+  font-weight: 500;
+}
+
+/* 备注内容样式 */
+.remark-content {
+  background-color: #f9f9f9;
+  padding: 20rpx;
+  border-radius: 8rpx;
+  border-left: 4rpx solid #ff9800;
+}
+
+.remark-text {
+  font-size: 26rpx;
+  color: #666666;
+  line-height: 40rpx;
+  word-break: break-all;
+}
+
+/* 按钮组样式 */
+.btn-group {
+  display: flex;
+  align-items: center;
+  margin-top: 40rpx;
+  padding: 0;
+  border: 0;
+}
+
+/* 基础按钮样式 */
+.operate-btn {
+  width: 200rpx;
+  padding: 15rpx 0;
+  border-radius: 8rpx;
+  font-size: 26rpx;
+  border: none;
+  outline: none;
+  text-align: center;
+  white-space: nowrap;
+  margin: 0;
+  line-height: 1.2;
+}
+
+/* 取消订单按钮 */
+.cancel-btn {
+  background-color: #f44336;
+  color: #ffffff;
+  margin-right: 30rpx !important;
+}
+
+/* 确认收货按钮 */
+.confirm-btn {
+  background-color: #4caf50;
+  color: #ffffff;
+  margin-right: 30rpx !important;
+}
+
+/* 去支付按钮 */
+.pay-btn {
+  background-color: #ff9800;
+  color: #ffffff;
+  margin-right: 30rpx !important;
+}
+
+/* 联系客服按钮 */
+.contact-btn {
+  background-color: #2196f3;
+  color: #ffffff;
+  margin-right: 0 !important;
+}
+
+/* 只有一个按钮时的样式 */
+.contact-btn:only-child {
+  margin-right: 0 !important;
+}
+
+/* ====================== 衣服照片样式 ====================== */
+.img-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15rpx;
+  margin-top: 15rpx;
+}
+
+.clothes-img {
+  width: 150rpx;
+  height: 150rpx;
+  border-radius: 10rpx;
+  background: #f9f9f9;
+  object-fit: cover;
+  box-shadow: 0 1rpx 5rpx rgba(0,0,0,0.1);
+}

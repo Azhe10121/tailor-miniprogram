@@ -1,0 +1,129 @@
+<view class="container">
+  <!-- 页面头部 -->
+  <view class="page-header">
+    <text class="page-title">确认订单</text>
+  </view>
+
+  <!-- 空订单提示 -->
+  <view class="empty-order" wx:if="{{!orderData || cartList.length === 0}}">
+    <text class="empty-text">暂无订单信息</text>
+    <button class="back-btn" bindtap="goBack">返回购物车</button>
+  </view>
+
+  <!-- 订单信息（有数据时显示） -->
+  <view class="order-container" wx:else>
+    <!-- 服务项目列表 -->
+    <view class="service-list">
+      <text class="list-title">服务项目</text>
+      <view class="service-item" wx:for="{{cartList}}" wx:key="id">
+        <view class="item-left">
+          <text class="item-name">{{item.name}}</text>
+          <text class="item-price">¥{{item.price}}/项</text>
+        </view>
+        <view class="item-right">
+          <text class="item-count">×{{item.count}}</text>
+          <text class="item-total">¥{{item.price * item.count}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 订单汇总 -->
+    <view class="order-summary">
+      <view class="summary-item">
+        <text class="label">商品总数：</text>
+        <text class="value">{{cartNumber}}项</text>
+      </view>
+      <view class="summary-item total">
+        <text class="label">订单总价：</text>
+        <text class="value">¥{{totalPrice}}</text>
+      </view>
+    </view>
+
+    <!-- 取件方式选择 -->
+    <view class="pick-type-section">
+      <text class="section-title">取件方式</text>
+      <view class="type-options">
+        <view class="type-option {{pickType === 'home' ? 'selected' : ''}}" bindtap="selectPickType" data-type="home">
+          <text class="option-icon {{pickType === 'home' ? 'selected' : ''}}">✓</text>
+          <text class="option-text">上门取件</text>
+        </view>
+        <view class="type-option {{pickType === 'store' ? 'selected' : ''}}" bindtap="selectPickType" data-type="store">
+          <text class="option-icon {{pickType === 'store' ? 'selected' : ''}}">✓</text>
+          <text class="option-text">自行到店</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 取件信息填写/展示区域 -->
+    <view class="pick-info-section">
+      <!-- 上门取件 - 填写地址和电话 -->
+      <view class="home-pick-info" wx:if="{{pickType === 'home'}}">
+        <text class="section-title">上门取件信息</text>
+        <view class="form-item">
+          <text class="form-label">联系电话：</text>
+          <input class="form-input" type="number" placeholder="请输入您的联系电话" value="{{userPhone}}" bindinput="inputPhone" maxlength="11" />
+        </view>
+        <view class="form-item">
+          <text class="form-label">详细地址：</text>
+          <input class="form-input address-input" type="text" placeholder="请输入详细的上门地址" value="{{userAddress}}" bindinput="inputAddress" />
+        </view>
+        <view class="photo-section">
+          <text class="section-title red-required">衣服照片（必须上传正面+反面）</text>
+          <view class="photo-list">
+            <view class="photo-item" wx:for="{{clothesPhotos}}" wx:key="index" bindtap="choosePhoto" data-index="{{index}}">
+              <image wx:if="{{item}}" src="{{item}}" class="photo-img" mode="aspectFill"></image>
+              <view wx:else class="photo-placeholder">
+                <text class="placeholder-text">{{index === 0 ? '正面' : '反面'}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 自行到店 - 显示店铺信息 -->
+      <view class="store-pick-info" wx:else>
+        <text class="section-title">到店取件信息</text>
+        <view class="store-info-item">
+          <text class="info-label">店铺电话：</text>
+          <text class="info-value">{{storePhone}}</text>
+        </view>
+        <view class="store-info-item">
+          <text class="info-label">店铺地址：</text>
+          <text class="info-value">{{storeAddress}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 预约时间选择 -->
+    <view class="time-section">
+      <text class="section-title">预约时间</text>
+      <picker mode="multiSelector" range="{{timeSelectorRange}}" range-key="name" value="{{timeSelectorIndex}}" bindchange="timeChange">
+        <view class="picker-box">
+          <text>{{selectedDateTime || '请选择预约时间'}}</text>
+          <text class="arrow">→</text>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 备注信息 -->
+    <view class="remark-section">
+      <text class="section-title">订单备注</text>
+      <textarea 
+        class="remark-input" 
+        placeholder="请输入备注信息，最多40个字哦"
+        placeholder-class="remark-placeholder"
+        value="{{remark}}"
+        bindinput="inputRemark"
+        maxlength="-1"
+        auto-height
+      ></textarea>
+      <view class="remark-count">{{remarkCount || 0}}/40</view>
+    </view>
+
+    <!-- 底部操作栏 -->
+    <view class="bottom-bar">
+      <text class="total-price">总计：¥{{totalPrice}}</text>
+      <button class="pay-btn" bindtap="goToPay">去支付</button>
+    </view>
+  </view>
+</view>
